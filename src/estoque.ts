@@ -26,4 +26,26 @@ export  function cadastrarProduto(produto: Produto): ResultadoOperacao<Produto> 
 
     produtos.push(produto);
     return { sucesso: true, dados: produto }; 
-}    
+}
+
+export function registrarEntrada(
+    sku: string,
+    quantidade: number
+): ResultadoOperacao<Produto> {
+    if(!Number.isInteger(quantidade) || quantidade <= 0) {
+        return {
+            sucesso: false, 
+            erro: "A quantidade de entrada deve ser um número inteiro maior que zero.",
+        };
+    }
+    const produto = produtos.find((p) => p.sku === sku);
+    if(!produto) {
+        return {
+            sucesso: false,
+            erro: `Produto com SKU ${sku} não encontrado.`,
+        };
+    }
+
+    produto.saldoFisico += quantidade; 
+    return{ sucesso: true, dados: produto}; 
+}
