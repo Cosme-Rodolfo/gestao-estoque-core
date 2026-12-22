@@ -2,7 +2,7 @@ import type { Produto, ResultadoOperacao } from "./types";
 
 const produtos: Produto[] = [];
 
-export function cadastrarProduto(produto: Produto): ResultadoOperacao<Produto> {
+export  function cadastrarProduto(produto: Produto): ResultadoOperacao<Produto> {
     if (!produto.sku.trim()) {
         return { sucesso: false, erro: "O SKU do produto é obrigatório." };
     }
