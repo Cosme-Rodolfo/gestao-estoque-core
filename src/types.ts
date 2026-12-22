@@ -3,7 +3,7 @@ export interface Produto {
     nome: string;
     precoUnitario: number; 
     saldoFisico: number; 
-    soldoReservado: number; 
+    saldoReservado: number; 
     estoqueMinimo: number; 
 }
 
