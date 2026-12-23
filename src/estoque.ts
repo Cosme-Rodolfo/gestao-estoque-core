@@ -49,3 +49,39 @@ export function registrarEntrada(
     produto.saldoFisico += quantidade; 
     return{ sucesso: true, dados: produto}; 
 }
+
+export function registrarSaida(
+    sku: string, 
+    quantidade: number
+): ResultadoOperacao<{ produto: Produto; alertaEstoqueMinimo: boolean}> {
+    if(!Number.isInteger(quantidade) || quantidade <= 0) {
+        return {
+            sucesso: false, 
+            erro: "A quantidade de saída deve ser um número inteiro maior que zero.",
+        };
+    }
+
+    const produto = produtos.find((p) => p.sku === sku);
+    if (!produto) {
+        return {
+            sucesso: false, 
+            erro: `Produfo com SKU ${sku} não encontrado.`,
+        };
+    }
+
+    const saldoDisponivel = produto.saldoFisico - produto.saldoReservado;
+    if (quantidade > saldoDisponivel) {
+        return {
+            sucesso: false, 
+            erro: `Saldo insuficiente. Disponível para saída: ${saldoDisponivel}.`,
+        };
+    }
+
+    produto.saldoFisico -= quantidade; 
+    const alertaEstoqueMinimo = produto.saldoFisico <= produto.estoqueMinimo;
+
+    return {
+        sucesso: true, 
+        dados: {produto, alertaEstoqueMinimo}, 
+    }
+}
