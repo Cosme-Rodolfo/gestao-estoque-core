@@ -85,3 +85,20 @@ export function registrarSaida(
         dados: {produto, alertaEstoqueMinimo}, 
     }
 }
+
+
+export function buscarProdutoEstoque(
+    sku: string
+): ResultadoOperacao<Produto> {
+    const produto = produtos.find((p) => p.sku === sku);
+    if (!produto) {
+        return {
+            sucesso: false,
+            erro: "Produto não encontrado.", 
+        };
+    }
+    return {
+        sucesso: true, 
+        dados: produto,
+    };
+}
