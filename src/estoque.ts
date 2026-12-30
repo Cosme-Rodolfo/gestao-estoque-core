@@ -102,3 +102,9 @@ export function buscarProdutoEstoque(
         dados: produto,
     };
 }
+
+export function listarEstoqueBaixo(
+
+): Produto[] {
+    return produtos.filter((p) => p.saldoFisico <= p.estoqueMinimo); 
+}
